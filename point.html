@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Point Operations</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/point.css">
+</head>
+
+<body>
+    <header class="nav"><a class="brand" href="index.html"><i class="fa-solid fa-cube"></i> Coordinate
+            Transformation</a>
+        <nav><a href="index.html" class="">Home</a><a href="point.html" class="on">Point Operations</a><a
+                href="vector.html" class="">Vector Operations</a></nav>
+    </header>
+    <main class="workspace">
+        <aside class="panel">
+            <h3>Input &amp; Configuration</h3>
+            <div>
+                <div class="vhead"><label>Point A</label><select id="sa">
+                        <option value="cart">Cartesian</option>
+                        <option value="cyl">Cylindrical</option>
+                        <option value="sph">Spherical</option>
+                    </select></div>
+                <div class="triple" data-id="a" data-labels="x,y,z"></div>
+            </div>
+            <div id="gb" hidden>
+                <div class="vhead"><label>Point B</label><select id="sb">
+                        <option value="cart">Cartesian</option>
+                        <option value="cyl">Cylindrical</option>
+                        <option value="sph">Spherical</option>
+                    </select></div>
+                <div class="triple" data-id="b" data-labels="x,y,z"></div>
+            </div>
+            <div class="row2">
+                <div><label>Output system</label><select id="to">
+                        <option value="cart">Cartesian</option>
+                        <option value="cyl">Cylindrical</option>
+                        <option value="sph" selected>Spherical</option>
+                    </select></div>
+                <div><label>Angle unit</label><select id="unit">
+                        <option value="deg">Degrees</option>
+                        <option value="rad">Radians</option>
+                    </select></div>
+                <div><label>Decimals</label><select id="prec">
+                        <option>2</option>
+                        <option selected>3</option>
+                        <option>4</option>
+                        <option>6</option>
+                    </select></div>
+            </div>
+            <label>Operation</label>
+            <div class="seg" id="ops"><button class="on" data-op="transform">Transformation</button><button
+                    data-op="add">Point Addition</button><button data-op="sub">Point Subtraction</button></div>
+            <button class="btn primary" id="calc">CALCULATE</button><button class="btn" id="reset">RESET</button>
+            <div id="error"></div>
+        </aside>
+        <section class="panel">
+            <h3>3D Visualization Viewport</h3>
+            <div id="plot"></div>
+            <div class="viewbar"><button class="btn" id="v-reset">Reset view</button><button class="btn"
+                    id="v-ortho">Ortho / Persp</button></div>
+        </section>
+        <aside class="panel">
+            <h3>Results &amp; Step-by-Step</h3>
+            <div id="results">
+                <div class="empty">Enter values and press Calculate.</div>
+            </div>
+            <div class="export" id="export" hidden><button class="btn" data-x="json">JSON</button><button class="btn"
+                    data-x="csv">CSV</button><button class="btn" data-x="copy">Copy</button></div>
+        </aside>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/calculations.js"></script>
+    <script src="js/coordinateTransform.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/point.js"></script>
+</body>
+
+</html>
